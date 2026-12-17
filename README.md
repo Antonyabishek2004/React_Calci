@@ -1,5 +1,5 @@
 # Ex04 Simple Calculator - React Project
-## Date:
+## Date: 30/11/26
 
 ## AIM
 To  develop a Simple Calculator using React.js with clean and responsive design, ensuring a smooth user experience across different screen sizes.
@@ -47,9 +47,125 @@ Upload to GitHub Pages for free hosting.
 
 ## PROGRAM
 
+### App.cs :
+
+```
+.calculator {
+ width: 300px;
+ margin: 30px auto;
+ padding: 20px;
+ border: 2px solid #444;
+ border-radius: 10px;
+ text-align: center;
+ background: #f9f9f9;
+}
+
+input[type="text"] {
+ width: 90%;
+ height: 40px;
+ font-size: 24px;
+ margin-bottom: 15px;
+ text-align: right;
+ padding: 5px;
+}
+
+.buttons button {
+ width: 60px;
+ height: 50px;
+ font-size: 20px;
+ margin: 5px;
+ cursor: pointer;
+}
+
+footer {
+ margin-top: 20px;
+ font-size: 14px;
+ color: #666;
+}
+```
+
+### App.js
+
+```
+import React from "react";
+import Calculator from "./Calculator";
+import "./App.css";
+
+function App() {
+  return (
+    <div className="App">
+      <Calculator />
+    </div>
+  );
+}
+
+export default App;
+```
+
+### Calculator.js
+
+```
+import React, { useState } from "react";
+
+function Calculator() {
+  const [input, setInput] = useState("");
+
+  const handleClick = (value) => {
+    setInput(input + value);
+  };
+
+  const handleClear = () => {
+    setInput("");
+  };
+
+  const handleCalculate = () => {
+    try {
+      // eslint-disable-next-line no-eval
+      const result = eval(input);
+      setInput(result.toString());
+    } catch (error) {
+      setInput("Error");
+    }
+  };
+
+  return (
+    <div className="calculator">
+      <h1>Simple Calculator</h1>
+      <input type="text" value={input} readOnly />
+      <div className="buttons">
+        <button onClick={() => handleClick("1")}>1</button>
+        <button onClick={() => handleClick("2")}>2</button>
+        <button onClick={() => handleClick("3")}>3</button>
+        <button onClick={() => handleClick("+")}>+</button>
+        <button onClick={() => handleClick("4")}>4</button>
+        <button onClick={() => handleClick("5")}>5</button>
+        <button onClick={() => handleClick("6")}>6</button>
+        <button onClick={() => handleClick("-")}>-</button>
+        <button onClick={() => handleClick("7")}>7</button>
+        <button onClick={() => handleClick("8")}>8</button>
+        <button onClick={() => handleClick("9")}>9</button>
+        <button onClick={() => handleClick("*")}>*</button>
+        <button onClick={handleClear}>C</button>
+        <button onClick={() => handleClick("0")}>0</button>
+        <button onClick={handleCalculate}>=</button>
+        <button onClick={() => handleClick("/")}>/</button>
+      </div>
+      <footer>
+        PRIYADHARSHINI 212222100039
+
+      </footer>
+    </div>
+  );
+}
+
+export default Calculator;
+```
 
 ## OUTPUT
 
+<img width="1868" height="875" alt="image" src="https://github.com/user-attachments/assets/657dbb26-faaa-47cf-8bdd-a5db2c6c847e" />
+
+<img width="1861" height="921" alt="image" src="https://github.com/user-attachments/assets/ae5ef014-0b70-41c7-9546-5a75f2a4dae0" />
 
 ## RESULT
 The program for developing a simple calculator in React.js is executed successfully.
